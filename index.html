@@ -10,6 +10,8 @@
   <meta property="og:title" content="Fresh Juice Anywhere — 380ml Portable Blender" />
   <meta property="og:description" content="Get the 380ml portable blender for $39 with magnetic wireless charging and a 60-day replacement warranty. Ships in 12–20 business days." />
   <meta property="og:url" content="https://juzxcozy.netlify.app/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/zyqy-ac/fresh_juice_portable_380ml_smart_blender/main/og.jpg" />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/zyqy-ac/fresh_juice_portable_380ml_smart_blender/main/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Fresh Juice Anywhere — 380ml Portable Blender" />
   <meta name="twitter:description" content="Get the 380ml portable blender for $39 with magnetic wireless charging and a 60-day replacement warranty." />
@@ -2169,8 +2171,8 @@
     }
 
     function addToCart({ title, variant, price, qty, img, shopifyVariantId }) {
-      const id = `${title}-${variant}`;
       const resolvedVid = inferShopifyVariantId(variant, shopifyVariantId);
+      const id = resolvedVid; // one line per SKU, no duplicates across hero/config/quick-add
       const existing = state.cart.find((i) => i.id === id);
       if (existing) {
         existing.qty += qty;
@@ -2695,7 +2697,20 @@
         ScrollTrigger.refresh();
       }
 
-      try { const c = JSON.parse(localStorage.getItem('fj_cart') || '[]'); if (Array.isArray(c) && c.length) { state.cart = c; renderCart(); } } catch (_) {}
+      try {
+        const c = JSON.parse(localStorage.getItem('fj_cart') || '[]');
+        if (Array.isArray(c) && c.length) {
+          // refresh prices from current BUNDLES and drop items whose SKU is gone
+          const priceByVid = {};
+          Object.keys(SHOPIFY_VARIANT_IDS).forEach((col) => Object.keys(BUNDLES).forEach((b) => {
+            priceByVid[SHOPIFY_VARIANT_IDS[col][b]] = BUNDLES[b].price;
+          }));
+          state.cart = c
+            .filter((i) => i && i.shopifyVariantId && priceByVid[i.shopifyVariantId] !== undefined)
+            .map((i) => ({ ...i, id: i.shopifyVariantId, price: priceByVid[i.shopifyVariantId] }));
+          renderCart();
+        }
+      } catch (_) {}
 
       // Return-from-Shopify Thank-You Hook: https://juzxcozy.netlify.app/?paid=1&order=FJ-XXXX
       const params = new URLSearchParams(window.location.search);
