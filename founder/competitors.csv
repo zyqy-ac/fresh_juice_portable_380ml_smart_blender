@@ -1,0 +1,13 @@
+name,type,url,location_or_channel,price_of_comparable_item,what_it_sells,positioning_line,rating,review_count,source_date
+Ninja Blast Max (BC251),direct,https://www.amazon.com/Ninja-removable-Dishwasher-Leakproof-BC251LD/dp/B0DB8WZGS,Amazon US / retail,$69.99 (WIRED: $100),Cordless portable blender 22oz twist-and-go,"Twist & Go, 22oz",4.2,3572,2026-12-16
+Ninja Blast (BC151),direct,https://www.amazon.com/Ninja-BC151WH-Smoothies-Rechargeable-Dishwasher/dp/B0C2FCH8ZJ,Amazon US / retail,$49-69,18oz cordless portable blender,"Blast through frozen ingredients with Ninja's best portable blending power",4.2 (line avg),n/a,2026-12-16
+BlendJet 2,direct,https://blendjet.com/products/solo-blendjet-2,DTC + retail,$49.95,20oz portable blender,"The Next-Gen Blender",4.9 (site),69444 (site),2026-12-31
+BlendJet 2 (public reviews),direct,https://www.productreview.com.au/listings/blendjet,ProductReview.com.au AU,$49.95,20oz portable blender,"The Next-Gen Blender",1.4,109,2026-12-31
+Beast GO Cordless,direct,https://www.rtings.com/blender/reviews/best/portable,Amazon / Walmart,price not shown on review page,Cordless portable blender,"Best portable blender 2026 (RTINGS #1)",8.4/10 (test),n/a,2026-08-26
+Nutribullet Flip,direct,https://www.wired.com/story/best-portable-blenders/,DTC / retail,$115,cordless blender with insulated cup,"more torque + keeps ice frozen",n/a,n/a,2026-01-24
+YFIXQNSU 380ml generic,direct,https://www.amazon.com/Cordless-Portable-Personal-Size-Blender/dp/B0DK1MQMQ1,Amazon US,cheap (~$15-25 range, not shown),380ml USB portable blender,"Cordless Mini Blender ... 380ML BPA-Free Travel Cup",2.7,5,2026-12-31
+TITANFINITY 380ml generic,direct,https://www.amazon.com/TITANFINITY-Portable-Rechargeable-Personal-Smoothies/dp/B0BL2T4YYW,Amazon US,not shown,380ml 4-blade 2000mAh portable blender,"Portable and Rechargeable Battery Juice Blender ... 380ML",n/a,n/a,2026-12-31
+Full-size home blender (Ninja/NutriBullet),indirect,https://www.rtings.com/blender/reviews/best/portable,retail,$40-120,countertop blender for smoothies at home,"power, not portability",n/a,n/a,2026-08-26
+Cafe / juice bar smoothie,indirect,n/a,local / delivery,~$5-8 per cup,ready-made smoothie,"no cleanup",n/a,n/a,2026-12-31
+Shaker bottle,substitute,https://www.verywellfit.com/best-shaker-bottles-4158054,Amazon / retail,$10-20,protein shake mixer,"mixes powder, no blades",n/a,n/a,2026-12-31
+Fruit + no blender,substitute,n/a,anywhere,$0,eat whole fruit,"zero effort, zero cost",n/a,n/a,2026-12-31
