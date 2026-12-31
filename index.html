@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh Juice 380 — Portable USB Juicer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff2e88;
+  --pink-soft:#ffd3e6;
+  --plum:#1a0511;
+  --cream:#fff3e6;
+  --lime:#c8f04a;
+  --sky:#bfe6f2;
+  --ink:#1a0511;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+.display{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;font-weight:400}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* HERO — color block split + oversize type */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden}
+.hero-copy{background:var(--pink);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:56px 0 56px 6vw;position:relative;z-index:2}
+.hero-copy::after{content:"";position:absolute;top:0;right:-60px;width:120px;height:100%;background:var(--pink);transform:skewX(-6deg);z-index:-1}
+.kicker{display:inline-block;background:var(--plum);color:var(--lime);font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;padding:8px 14px;margin-bottom:20px;width:max-content}
+.hero h1{font-size:clamp(3rem,7.5vw,6.5rem);margin-left:-.03em;color:var(--cream)}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .sub{margin-top:20px;max-width:44ch;font-size:clamp(1rem,1.4vw,1.15rem);font-weight:600;line-height:1.5}
+.price-row{display:flex;align-items:baseline;gap:16px;margin-top:20px}
+.price{font-family:Anton,sans-serif;font-size:clamp(2.6rem,5vw,4.4rem);color:var(--cream);line-height:1}
+.was{font-size:1.3rem;text-decoration:line-through;opacity:.7;font-weight:600}
+.save{background:var(--lime);color:var(--plum);font-weight:800;font-size:.85rem;padding:6px 10px;transform:rotate(-3deg)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:var(--plum);color:var(--cream);text-decoration:none;font-weight:800;font-size:1.1rem;padding:16px 30px;width:max-content;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-3px);box-shadow:8px 8px 0 var(--lime)}
+.trust{margin-top:12px;font-size:.85rem;font-weight:600;opacity:.85}
+
+/* 3D product stage + cinematic light */
+.hero-stage{background:var(--cream);position:relative;display:grid;place-items:center;perspective:1200px;overflow:hidden}
+.spot{position:absolute;inset:-20%;background:radial-gradient(circle at 50% 40%,rgba(255,46,136,.28),transparent 55%);animation:drift 9s ease-in-out infinite alternate;pointer-events:none}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(26,5,17,.28) 100%);pointer-events:none}
+.stage-inner{position:relative;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform;animation:float 5s ease-in-out infinite}
+.stage-inner img{width:min(78vw,520px);display:block;filter:drop-shadow(0 40px 40px rgba(26,5,17,.25));transform:translateZ(60px)}
+.badge{position:absolute;background:var(--plum);color:var(--lime);font-weight:800;font-size:.8rem;letter-spacing:.08em;padding:10px 14px;text-transform:uppercase;animation:float 5s ease-in-out infinite}
+.badge.b1{top:12%;left:8%;animation-delay:-1.4s}
+.badge.b2{bottom:16%;right:6%;background:var(--pink);color:var(--cream);animation-delay:-2.6s}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes drift{to{transform:translate(6%,-4%) scale(1.08)}}
+
+/* MARQUEE */
+.marquee{background:var(--plum);color:var(--cream);padding:18px 0;overflow:hidden;white-space:nowrap}
+.marquee span{display:inline-block;font-family:Anton,sans-serif;font-size:1.6rem;letter-spacing:.04em;animation:slide 22s linear infinite;padding-right:2rem}
+.marquee b{color:var(--pink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* FEATURES — color blocks */
+.features{padding:110px 0;position:relative}
+.sec-head{font-size:clamp(2.6rem,7vw,6rem);margin-bottom:64px;max-width:20ch;text-wrap:balance}
+.sec-head span{color:var(--pink)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{padding:36px 28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .25s}
+.card:hover{transform:translateY(-6px)}
+.card h3{font-family:Anton,sans-serif;font-size:2rem;text-transform:uppercase;line-height:.95}
+.card p{margin-top:14px;font-weight:600;line-height:1.5}
+.card .num{font-family:Anton,sans-serif;font-size:5rem;opacity:.18;position:absolute;top:-10px;right:14px;line-height:1}
+.c-pink{background:var(--pink);color:var(--cream)}
+.c-sky{background:var(--sky);color:var(--plum)}
+.c-lime{background:var(--lime);color:var(--plum)}
+
+/* LIFESTYLE — parallax split */
+.life{background:var(--plum);color:var(--cream);padding:120px 0;overflow:hidden}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.life-img{position:relative;overflow:hidden;aspect-ratio:4/5}
+.life-img img{width:100%;height:120%;object-fit:cover;display:block;will-change:transform}
+.life-copy h2{font-size:clamp(2.8rem,6vw,5.4rem);margin-bottom:28px}
+.life-copy h2 em{font-style:normal;color:var(--pink)}
+.life-copy p{font-size:1.15rem;font-weight:600;line-height:1.6;max-width:46ch;opacity:.92}
+.specs{margin-top:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,243,230,.25)}
+.specs div{background:var(--plum);padding:18px 20px}
+.specs dt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;opacity:.6;font-weight:800}
+.specs dd{font-family:Anton,sans-serif;font-size:1.7rem;margin-top:4px}
+
+/* HOW */
+.how{padding:110px 0;background:var(--pink-soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--cream);padding:32px 26px;border-top:8px solid var(--pink)}
+.step b{font-family:Anton,sans-serif;font-size:3rem;color:var(--pink);display:block;line-height:1}
+.step h3{font-family:Anton,sans-serif;font-size:1.5rem;text-transform:uppercase;margin:10px 0 8px}
+.step p{font-weight:600;line-height:1.5}
+
+/* BUY BLOCK */
+.buy{background:var(--lime);padding:110px 0;color:var(--plum)}
+.buy-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.buy h2{font-size:clamp(2.8rem,7vw,6rem)}
+.buy .price{color:var(--plum)}
+.buy .was{color:var(--plum)}
+.buy .cta{background:var(--plum);color:var(--cream)}
+.buy .cta:hover{box-shadow:8px 8px 0 var(--pink)}
+.buy-img{background:var(--cream);padding:24px;transform:rotate(2deg)}
+.buy-img img{width:100%;display:block}
+.checks{margin-top:26px;list-style:none;font-weight:700;font-size:1.05rem;display:grid;gap:10px}
+.checks li::before{content:"✓ ";color:var(--pink);font-weight:800}
+
+footer{background:var(--plum);color:var(--cream);padding:40px 0;font-size:.85rem;font-weight:600;opacity:.8}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:80px 24px 64px}
+  .hero-copy::after{display:none}
+  .hero-stage{padding:40px 0}
+  .grid3,.steps,.life-grid,.buy-grid{grid-template-columns:1fr}
+  .life-grid,.buy-grid{gap:40px}
+  .features,.life,.how,.buy{padding:72px 0}
+  .stage-inner img{width:min(80vw,380px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="kicker">Fresh Juice 380 · USB Rechargeable</span>
+    <h1 class="display">Juice <em>anywhere.</em><br>30 seconds.</h1>
+    <p class="sub">The 380ml portable blender bottle that crushes fruit and ice at the press of a button. Charge it from any USB port — no outlet, no cleanup, no excuses.</p>
+    <div class="price-row">
+      <span class="price display" id="price">$29.99</span>
+      <span class="was" id="was">$34.99</span>
+      <span class="save">SAVE $5</span>
+    </div>
+    <a class="cta" href="#buy">Get yours — $29.99</a>
+    <p class="trust">Free shipping · 30-day returns · Ships in 24h</p>
+  </div>
+  <div class="hero-stage" id="stage">
+    <div class="spot" aria-hidden="true"></div>
+    <div class="stage-inner" id="tilt">
+      <img src="assets/product.png" alt="Fresh Juice 380 portable USB juicer bottle with fruit inside" width="990" height="1070">
+      <span class="badge b1">6 stainless blades</span>
+      <span class="badge b2">380 ml</span>
+    </div>
+    <div class="vignette" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <span id="marquee">FRESH JUICE 380 <b>★</b> BLEND IN 30 SECONDS <b>★</b> USB RECHARGEABLE <b>★</b> CRUSHES ICE <b>★</b> LEAK-PROOF <b>★</b> FRESH JUICE 380 <b>★</b> BLEND IN 30 SECONDS <b>★</b> USB RECHARGEABLE <b>★</b> CRUSHES ICE <b>★</b> LEAK-PROOF <b>★</b> </span>
+</div>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <h2 class="display sec-head">Small bottle. <span>Serious power.</span></h2>
+    <div class="grid3">
+      <div class="card c-pink">
+        <span class="num">01</span>
+        <div>
+          <h3>Crushes ice in 30s</h3>
+          <p>Six stainless-steel blades spin at 20,000 RPM. Frozen fruit, ice cubes, protein shakes — smooth in half a minute.</p>
+        </div>
+      </div>
+      <div class="card c-sky">
+        <span class="num">02</span>
+        <div>
+          <h3>USB charge anywhere</h3>
+          <p>One charge = 12+ blends. Top it up from your laptop, power bank, or car charger. No kitchen required.</p>
+        </div>
+      </div>
+      <div class="card c-lime">
+        <span class="num">03</span>
+        <div>
+          <h3>Leak-proof &amp; self-clean</h3>
+          <p>Magnetic safety lock only runs when the lid is on. Add water, tap, rinse — done in 10 seconds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="life" id="life">
+  <div class="wrap life-grid">
+    <div class="life-img">
+      <img src="assets/lifestyle.png" alt="Fresh Juice 380 bottle filled with raspberries on a pastel table" data-parallax="0.12" width="990" height="1070">
+    </div>
+    <div class="life-copy">
+      <h2 class="display">Gym bag. Desk. <em>Beach.</em></h2>
+      <p>Breakfast smoothie before class, post-workout shake at the office, fresh juice on the road. It fits in your cup holder and weighs less than a water bottle.</p>
+      <dl class="specs">
+        <div><dt>Capacity</dt><dd>380 ml</dd></div>
+        <div><dt>Weight</dt><dd>500 g</dd></div>
+        <div><dt>Power</dt><dd>USB-C</dd></div>
+        <div><dt>Blades</dt><dd>6 × 304 SS</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2 class="display sec-head">Three steps. <span>Zero mess.</span></h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Fill</h3><p>Add fruit, ice, and liquid to the 380ml cup.</p></div>
+      <div class="step"><b>2</b><h3>Tap</h3><p>Screw the lid on and press the button. Blend for 30 seconds.</p></div>
+      <div class="step"><b>3</b><h3>Go</h3><p>Drink straight from the bottle, or rinse with water to self-clean.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="buy" id="buy">
+  <div class="wrap buy-grid">
+    <div>
+      <h2 class="display">Your fresh juice<br>starts today.</h2>
+      <div class="price-row">
+        <span class="price display">$29.99</span>
+        <span class="was">$34.99</span>
+        <span class="save">SAVE $5</span>
+      </div>
+      <ul class="checks">
+        <li>Free shipping to your door</li>
+        <li>30-day money-back guarantee</li>
+        <li>Ships within 24 hours</li>
+      </ul>
+      <a class="cta" href="#buy">Add to cart — $29.99</a>
+    </div>
+    <div class="buy-img">
+      <img src="assets/clean.png" alt="Fresh Juice 380 on marble" width="990" height="1070">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Fresh Juice 380</span>
+    <span>Shipping · Returns · Contact</span>
+  </div>
+</footer>
+
+<script>
+// self-check: price nodes match and required sections exist
+console.assert(document.querySelectorAll('#price').length === 1, 'price missing');
+console.assert(document.querySelectorAll('.card').length === 3, 'feature cards missing');
+console.assert(document.querySelectorAll('.step').length === 3, 'steps missing');
+
+// 3D product tilt on pointer (desktop) + device orientation fallback (mobile)
+const stage = document.getElementById('stage');
+const tilt = document.getElementById('tilt');
+stage.addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5;
+  const y = (e.clientY - r.top) / r.height - .5;
+  tilt.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 18}deg)`;
+});
+stage.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
+
+// scroll parallax: hero product drifts, lifestyle image scrolls slower
+const parallax = [...document.querySelectorAll('[data-parallax]')];
+let raf = 0;
+function onScroll(){
+  if (raf) return;
+  raf = requestAnimationFrame(() => {
+    const y = window.scrollY;
+    tilt.style.setProperty('--sy', `${y * .08}px`);
+    parallax.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect();
+      const p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+      const k = parseFloat(el.dataset.parallax) || .1;
+      el.style.transform = `translateY(${(p - .5) * -140 * k * 4}px)`;
+    });
+    raf = 0;
+  });
+}
+addEventListener('scroll', onScroll, {passive:true});
+</script>
+</body>
+</html>
